@@ -1,12 +1,27 @@
 .card {
-  border: 1px solid #eee;
-  box-shadow: 4px 4px 5px rgba(0, 0, 0, 0.05);
-  padding: 10px;
-  max-width: 400px;
-  margin: 20px auto;
-  border-radius: 4px;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  box-shadow: 0 6px 20px rgba(15, 23, 42, 0.06);
+  padding: 20px 24px;
+  max-width: 480px;
+  margin: 16px auto;
+  border-radius: 16px;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 14px 32px rgba(37, 99, 235, 0.12);
 }
 
 .card-button {
-  background-color: #555;
+  background-color: #fee2e2;
+  color: #dc2626;
+  box-shadow: none;
+  margin-top: 10px;
+}
+
+.card-button:hover {
+  background-color: #dc2626;
+  color: #ffffff;
 }

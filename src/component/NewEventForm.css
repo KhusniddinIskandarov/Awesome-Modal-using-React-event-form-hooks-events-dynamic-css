@@ -1,10 +1,39 @@
-.new-event-form label,
-.new-event-form input {
+.new-event-form label {
   display: block;
   text-align: left;
   width: 100%;
-  margin: 10px auto;
-  padding: 10px;
+  margin: 14px 0;
+}
+
+.new-event-form span {
+  display: block;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #334155;
+  margin-bottom: 6px;
+}
+
+.new-event-form input,
+.new-event-form select {
+  display: block;
+  width: 100%;
+  padding: 10px 14px;
   box-sizing: border-box;
-  font-size: 1.2em;
+  font-size: 1rem;
+  border: 1px solid #cbd5e1;
+  border-radius: 10px;
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.new-event-form input:focus,
+.new-event-form select:focus {
+  border-color: #2563eb;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+}
+
+.new-event-form button {
+  width: 100%;
+  margin-top: 16px;
+  padding: 12px 20px;
 }
