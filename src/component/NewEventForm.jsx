@@ -5,20 +5,20 @@ import { v4 as uuidv4 } from "uuid";
 function NewEventForm({ newEvent }) {
   const [title, setTitle] = useState("");
   const [date, setDate] = useState("");
-  const [location, setLocation] = useState("Xorazm");
+  const [location, setLocation] = useState("Tashkent");
 
   const resetInputs = () => {
     setTitle("");
     setDate("");
-    setLocation("");
+    setLocation("Tashkent");
   };
 
   const handleSubmit = (e) => {
     e.preventDefault();
     const event = {
-      title: title,
-      date: date,
-      location: location,
+      title: title.trim(),
+      date,
+      location,
       id: uuidv4(),
     };
     newEvent(event);
@@ -31,7 +31,9 @@ function NewEventForm({ newEvent }) {
         <label>
           <span>Event Title:</span>
           <input
+            required
             type="text"
+            placeholder="e.g. Frontend Meetup"
             onChange={(e) => setTitle(e.target.value)}
             value={title}
           />
@@ -39,6 +41,7 @@ function NewEventForm({ newEvent }) {
         <label>
           <span>Event Date:</span>
           <input
+            required
             type="date"
             onChange={(e) => setDate(e.target.value)}
             value={date}
@@ -50,20 +53,25 @@ function NewEventForm({ newEvent }) {
             onChange={(e) => setLocation(e.target.value)}
             value={location}
           >
-            <option value="AQSH">Amerika</option>
-            <option value="Xorazm">Xorazm</option>
-            <option value="Toshkent">Toshkent</option>
+            <option value="Tashkent">Tashkent</option>
+            <option value="Khorezm">Khorezm</option>
+            <option value="Samarkand">Samarkand</option>
+            <option value="Remote">Remote</option>
           </select>
         </label>
-        <button>Submit</button>
-        <br />
-        <br />
-        <button onClick={resetInputs} type="button">
+        <button type="submit">Add Event</button>
+        <button
+          onClick={resetInputs}
+          type="button"
+          style={{
+            backgroundColor: "#f1f5f9",
+            color: "#334155",
+            boxShadow: "none",
+            marginTop: "8px",
+          }}
+        >
           Reset Inputs
         </button>
-        <p>Title: {title}</p>
-        <p>Date: {date}</p>
-        <p>Loaction: {location}</p>
       </form>
     </div>
   );
